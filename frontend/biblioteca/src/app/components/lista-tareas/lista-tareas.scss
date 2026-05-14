@@ -1,0 +1,44 @@
+.container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+mat-card {
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+mat-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+mat-card-title {
+  flex: 1;
+  margin-left: 1rem;
+}
+
+.filtro {
+  margin-bottom: 1.5rem;
+  min-width: 250px;
+}
+
+.tareas-table {
+  width: 100%;
+
+  tbody tr:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+}
+
+.no-data {
+  text-align: center;
+  padding: 2rem;
+  color: #999;
+  font-size: 1.1rem;
+}

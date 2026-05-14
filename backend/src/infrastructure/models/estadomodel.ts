@@ -26,5 +26,6 @@ Estado.init(
     {
         sequelize,
         tableName: "estados",
+        timestamps: false,
     }
 );

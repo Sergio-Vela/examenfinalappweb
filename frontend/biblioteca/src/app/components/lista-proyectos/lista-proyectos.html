@@ -1,0 +1,53 @@
+<div class="container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Mis Proyectos</mat-card-title>
+      <button mat-raised-button color="primary" (click)="abrirFormularioProyecto()">
+        <mat-icon>add</mat-icon> Nuevo Proyecto
+      </button>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div *ngIf="loading()">
+        <mat-spinner></mat-spinner>
+      </div>
+
+      <table mat-table [dataSource]="proyectos()" *ngIf="!loading()" class="proyectos-table">
+        <!-- Columna: Nombre -->
+        <ng-container matColumnDef="nombre">
+          <th mat-header-cell *matHeaderCellDef>Nombre</th>
+          <td mat-cell *matCellDef="let proyecto">{{ proyecto.nombre }}</td>
+        </ng-container>
+
+        <!-- Columna: Detalle -->
+        <ng-container matColumnDef="detalle">
+          <th mat-header-cell *matHeaderCellDef>Detalle</th>
+          <td mat-cell *matCellDef="let proyecto">{{ proyecto.detalle }}</td>
+        </ng-container>
+
+        <!-- Columna: Acciones -->
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef>Acciones</th>
+          <td mat-cell *matCellDef="let proyecto">
+            <button mat-icon-button color="primary" (click)="verTareas(proyecto.id)" matTooltip="Ver tareas">
+              <mat-icon>visibility</mat-icon>
+            </button>
+            <button mat-icon-button color="accent" (click)="editarProyecto(proyecto)" matTooltip="Editar">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="eliminarProyecto(proyecto.id)" matTooltip="Eliminar">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="verTareas(row.id)" style="cursor: pointer;"></tr>
+      </table>
+
+      <div *ngIf="!loading() && proyectos().length === 0" class="no-data">
+        <p>No hay proyectos. ¡Crea uno para comenzar!</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

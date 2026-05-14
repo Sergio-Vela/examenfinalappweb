@@ -1,12 +1,15 @@
 
 import { Estado } from "./estadomodel";
-
-
+import { Proyecto } from "./proyectoModel";
+import { Tarea } from "./tareaModel";
 
 export const registerModels = () => {
 
-    // Estado.hasMany(Reserva, { foreignKey: 'estadoId', as: 'reservas' });
-    // Reserva.belongsTo(Estado, { foreignKey: 'estadoId', as: 'estado' });
+    Proyecto.hasMany(Tarea, { foreignKey: "proyectoId", as: "tareas" });
+    Tarea.belongsTo(Proyecto, { foreignKey: "proyectoId", as: "proyecto" });
 
-    return {Estado};
+    Estado.hasMany(Tarea, { foreignKey: "estadoId", as: "tareas" });
+    Tarea.belongsTo(Estado, { foreignKey: "estadoId", as: "estado" });
+
+    return { Estado, Proyecto, Tarea };
 }
